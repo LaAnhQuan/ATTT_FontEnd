@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - User Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sidebar-active {
+            @apply bg-blue-600 text-white;
+        }
+
+        .input-focus:focus {
+            @apply ring-2 ring-blue-500 border-blue-500;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="bg-blue-600 rounded-lg p-2 mr-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-gray-800">User Management</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button id="profileBtn" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600">
+                            <div
+                                class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
+                                <span id="userInitial">U</span>
+                            </div>
+                            <span id="username" class="text-sm font-medium">Loading...</span>
+                        </button>
+                        <div id="profileMenu"
+                            class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 z-50">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                Cài đặt
+                            </a>
+                            <button id="logoutBtn" class="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                                Đăng xuất
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-lg min-h-screen">
+            <div class="p-6 space-y-6">
+                <!-- Users Section -->
+                <div>
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Quản lý</h3>
+                    <nav class="space-y-2">
+                        <button
+                            class="menuItem w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"
+                            data-menu="users">
+                            <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM6 20h12a3 3 0 003-3v-2a3 3 0 00-3-3H6a3 3 0 00-3 3v2a3 3 0 003 3z" />
+                            </svg>
+                            Danh sách người dùng
+                        </button>
+                        <button
+                            class="menuItem w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"
+                            data-menu="add-user">
+                            <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                            </svg>
+                            Thêm người dùng
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Profile Section -->
+                <div>
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Cá nhân</h3>
+                    <nav class="space-y-2">
+                        <button
+                            class="menuItem w-full text-left px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"
+                            data-menu="profile">
+                            <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Hồ sơ của tôi
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            <!-- Users List View -->
+            <section id="usersSection" class="hidden">
+                <div class="mb-6 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800">Danh sách người dùng</h1>
+                        <p class="text-gray-600 mt-1">Quản lý tất cả người dùng trong hệ thống</p>
+                    </div>
+                    <button onclick="showMenu('add-user')"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        + Thêm người dùng
+                    </button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="bg-white rounded-lg shadow p-4 mb-6">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên đăng nhập..."
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus">
+                        <select id="filterRole"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus">
+                            <option value="">Tất cả vai trò</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Viewer">Viewer</option>
+                            <option value="User">User</option>
+                        </select>
+                        <select id="maskingMethod"
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus"
+                            style="display: none;">
+                            <option value="none">Không che dấu</option>
+                            <option value="masking">1.2.1 Che mặt nạ ký tự</option>
+                            <option value="shuffling">1.2.2 Xáo trộn dữ liệu</option>
+                            <option value="substitution">1.2.3 Thay thế giả dữ liệu</option>
+                            <option value="noise">1.2.4 Thêm nhiễu</option>
+                        </select>
+                        <button id="refreshBtn"
+                            class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                            Làm mới
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-100 border-b">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Tên đăng
+                                    nhập</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Phone</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Vai trò
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Trạng thái
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase">Hành động
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersList" class="divide-y">
+                            <tr class="text-center py-8">
+                                <td colspan="7" class="py-8 text-gray-500">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="mt-6 flex justify-between items-center">
+                    <div id="pageInfo" class="text-gray-600"></div>
+                    <div class="flex gap-2">
+                        <button id="prevBtn"
+                            class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition">Trước</button>
+                        <button id="nextBtn"
+                            class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition">Sau</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add/Edit User Form -->
+            <section id="addUserSection" class="hidden">
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-gray-800" id="formTitle">Thêm người dùng mới</h1>
+                    <p class="text-gray-600 mt-1">Điền thông tin để tạo hoặc cập nhật tài khoản</p>
+                </div>
+
+                <form id="userForm" class="bg-white rounded-lg shadow p-8 max-w-2xl">
+                    <input type="hidden" id="userId">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Username -->
+                        <div>
+                            <label for="formUsername" class="block text-sm font-medium text-gray-700 mb-2">Tên đăng
+                                nhập</label>
+                            <input type="text" id="formUsername" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                placeholder="username" pattern="^[a-zA-Z0-9_]+$" minlength="3" maxlength="50">
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="formEmail" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="formEmail" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                placeholder="email@example.com">
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label for="formPhone" class="block text-sm font-medium text-gray-700 mb-2">Số điện
+                                thoại</label>
+                            <input type="tel" id="formPhone" required
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                placeholder="+84..." pattern="^[\+]?[0-9]{10,15}$">
+                        </div>
+
+                        <!-- Password -->
+                        <div>
+                            <label for="formPassword" class="block text-sm font-medium text-gray-700 mb-2">Mật
+                                khẩu</label>
+                            <input type="password" id="formPassword"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                placeholder="Mật khẩu (để trống nếu không đổi)" minlength="6" maxlength="100">
+                            <p class="text-xs text-gray-500 mt-1">Bỏ trống để giữ mật khẩu hiện tại</p>
+                        </div>
+
+                        <!-- Role (Admin only) -->
+                        <div id="roleDiv" class="hidden">
+                            <label for="formRole" class="block text-sm font-medium text-gray-700 mb-2">Vai trò</label>
+                            <select id="formRole"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition">
+                                <option value="Admin">Admin</option>
+                                <option value="Viewer">Viewer</option>
+                                <option value="User">User</option>
+                            </select>
+                        </div>
+
+                        <!-- Status (Admin only) -->
+                        <div id="statusDiv" class="hidden">
+                            <label for="formStatus" class="block text-sm font-medium text-gray-700 mb-2">Trạng
+                                thái</label>
+                            <select id="formStatus"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition">
+                                <option value="true">Hoạt động</option>
+                                <option value="false">Vô hiệu hóa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Alert -->
+                    <div id="formAlertBox" class="hidden mt-4 p-4 rounded-lg"></div>
+
+                    <!-- Buttons -->
+                    <div class="mt-8 flex gap-4">
+                        <button type="submit" id="submitFormBtn"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition">
+                            Lưu
+                        </button>
+                        <button type="button" onclick="showMenu('users')"
+                            class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-6 rounded-lg transition">
+                            Hủy
+                        </button>
+                        <button type="button" id="deleteBtn"
+                            class="hidden bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition ml-auto">
+                            Xóa người dùng
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profileSection" class="hidden">
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-gray-800">Hồ sơ của tôi</h1>
+                    <p class="text-gray-600 mt-1">Quản lý thông tin cá nhân</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-8 max-w-2xl">
+                    <form id="profileForm" class="space-y-6">
+                        <!-- Read-only fields -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="profileUsername" class="block text-sm font-medium text-gray-700 mb-2">Tên
+                                    đăng nhập</label>
+                                <input type="text" id="profileUsername"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100" readonly>
+                            </div>
+
+                            <div>
+                                <label for="profileRole" class="block text-sm font-medium text-gray-700 mb-2">Vai
+                                    trò</label>
+                                <input type="text" id="profileRole"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-100" readonly>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="profileEmail"
+                                    class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" id="profileEmail"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="profilePhone" class="block text-sm font-medium text-gray-700 mb-2">Số điện
+                                    thoại</label>
+                                <input type="tel" id="profilePhone"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                    pattern="^[\+]?[0-9]{10,15}$" required>
+                            </div>
+                        </div>
+
+                        <!-- Change Password -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Đổi mật khẩu</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="oldPassword" class="block text-sm font-medium text-gray-700 mb-2">Mật
+                                        khẩu hiện tại</label>
+                                    <input type="password" id="oldPassword"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                        placeholder="Nhập mật khẩu hiện tại">
+                                </div>
+
+                                <div>
+                                    <label for="newPassword" class="block text-sm font-medium text-gray-700 mb-2">Mật
+                                        khẩu mới</label>
+                                    <input type="password" id="newPassword"
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none input-focus transition"
+                                        placeholder="Nhập mật khẩu mới" minlength="6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alert -->
+                        <div id="profileAlertBox" class="hidden p-4 rounded-lg"></div>
+
+                        <!-- Buttons -->
+                        <div class="pt-6 flex gap-4">
+                            <button type="submit"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition">
+                                Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for user details -->
+    <div id="viewModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Chi tiết người dùng</h2>
+            <div id="modalContent" class="space-y-3">
+                <!-- Dynamic content -->
+            </div>
+            <button onclick="closeModal()"
+                class="mt-6 w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded-lg transition">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for masking comparison -->
+    <div id="comparisonModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 overflow-y-auto">
+        <div class="bg-white rounded-lg p-8 max-w-4xl w-full mx-4 my-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">So sánh 4 Cách Che Dấu Dữ Liệu</h2>
+            
+            <!-- Username -->
+            <div class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Tên đăng nhập</h3>
+                <p class="text-gray-600 mb-2 font-mono"><strong>Dữ liệu gốc:</strong> <span id="compUsername" class="bg-yellow-100 px-2 py-1 rounded"></span></p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.1 Che mặt nạ ký tự:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compUsernameMasking"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.2 Xáo trộn dữ liệu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compUsernameShuffling"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.3 Thay thế giả dữ liệu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compUsernameSubstitution"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.4 Thêm nhiễu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compUsernameNoise"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Email</h3>
+                <p class="text-gray-600 mb-2 font-mono"><strong>Dữ liệu gốc:</strong> <span id="compEmail" class="bg-yellow-100 px-2 py-1 rounded"></span></p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.1 Che mặt nạ ký tự:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compEmailMasking"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.2 Xáo trộn dữ liệu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compEmailShuffling"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.3 Thay thế giả dữ liệu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compEmailSubstitution"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.4 Thêm nhiễu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compEmailNoise"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Số điện thoại</h3>
+                <p class="text-gray-600 mb-2 font-mono"><strong>Dữ liệu gốc:</strong> <span id="compPhone" class="bg-yellow-100 px-2 py-1 rounded"></span></p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.1 Che mặt nạ ký tự:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compPhoneMasking"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.2 Xáo trộn dữ liệu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compPhoneShuffling"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.3 Thay thế giả dữ liệu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compPhoneSubstitution"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-1">1.2.4 Thêm nhiễu:</p>
+                        <p class="bg-gray-50 px-3 py-2 rounded font-mono text-sm" id="compPhoneNoise"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 justify-end border-t pt-6">
+                <button onclick="closeComparisonModal()"
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-6 rounded-lg transition">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="masking.js"></script>
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
